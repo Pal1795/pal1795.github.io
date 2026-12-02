@@ -1,360 +1,1006 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pallavi | Data & AI Professional</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pallavi Gowdar Nagaraj | Data & AI Portfolio</title>
 
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
 
-html {
-    scroll-behavior: smooth;
-}
+    <!-- Animations -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 
-body {
-    font-family: Arial, sans-serif;
-    background: #091b2e;
-    color: #ffffff;
-    line-height: 1.7;
-}
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
 
-.container {
-    width: 88%;
-    max-width: 1150px;
-    margin: auto;
-}
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brandDark: '#0b1e33',
+                        brandNavy: '#013c58',
+                        brandBlue: '#00537a',
+                        brandGold: '#f5a201',
+                        brandYellow: '#ffba42'
+                    }
+                }
+            }
+        }
+    </script>
 
-/* NAVIGATION */
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&family=JetBrains+Mono&display=swap');
 
-nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 25px 0;
-    border-bottom: 1px solid #243b53;
-}
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #0b1e33;
+            color: white;
+        }
 
-.logo {
-    font-size: 25px;
-    font-weight: bold;
-    color: #f59e0b;
-}
+        .mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
 
-nav a {
-    color: #cbd5e1;
-    text-decoration: none;
-    margin-left: 22px;
-    font-size: 14px;
-}
+        section {
+            display: block;
+            width: 100%;
+            scroll-margin-top: 70px;
+        }
 
-nav a:hover {
-    color: #f59e0b;
-}
+        .glass-card {
+            background: rgba(11, 30, 51, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.3s ease;
+        }
 
-/* HERO SECTION */
+        .glass-card:hover {
+            background: linear-gradient(
+                135deg,
+                rgba(1,60,88,0.4),
+                rgba(11,30,51,0.8)
+            );
+            border-color: rgba(245,162,1,0.5);
+            transform: translateY(-5px);
+        }
 
-.hero {
-    min-height: 85vh;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 40px;
-    padding: 70px 0;
-}
+        .snap-x {
+            scroll-snap-type: x mandatory;
+            scrollbar-width: none;
+        }
 
-.hero-content {
-    max-width: 650px;
-}
+        .snap-x::-webkit-scrollbar {
+            display: none;
+        }
 
-.tag {
-    color: #f59e0b;
-    letter-spacing: 3px;
-    font-size: 13px;
-    text-transform: uppercase;
-}
+        .snap-start {
+            scroll-snap-align: start;
+        }
 
-h1 {
-    font-size: clamp(42px, 6vw, 68px);
-    line-height: 1.2;
-    margin: 20px 0;
-}
+        @keyframes bounce-slow {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(10px); }
+        }
 
-h1 span {
-    color: #f59e0b;
-}
+        .animate-bounce-slow {
+            animation: bounce-slow 2s infinite;
+        }
 
-.hero h2 {
-    font-size: 23px;
-    color: #cbd5e1;
-    font-weight: normal;
-    margin-bottom: 20px;
-}
+        .mobile-nav-link {
+            transform: translateY(10px);
+            opacity: 0;
+            transition: all 0.4s ease;
+        }
 
-.hero p {
-    color: #94a3b8;
-    font-size: 16px;
-}
+        #main-nav.menu-open .mobile-nav-link {
+            transform: translateY(0);
+            opacity: 1;
+        }
 
-.btn {
-    display: inline-block;
-    margin-top: 28px;
-    padding: 12px 25px;
-    background: #f59e0b;
-    color: #091b2e;
-    text-decoration: none;
-    font-weight: bold;
-    border-radius: 5px;
-}
+        .mobile-nav-link:nth-child(1) { transition-delay: 0.1s; }
+        .mobile-nav-link:nth-child(2) { transition-delay: 0.15s; }
+        .mobile-nav-link:nth-child(3) { transition-delay: 0.2s; }
+        .mobile-nav-link:nth-child(4) { transition-delay: 0.25s; }
 
-.btn:hover {
-    background: #fbbf24;
-}
+        .timeline-dot {
+            position: absolute;
+            left: -41px;
+            top: 0;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #f5a201;
+            border: 4px solid #0b1e33;
+        }
 
-/* PROFILE IMAGE PLACEHOLDER */
+        .skill-card {
+            background: #0b1e33;
+            border: 1px solid #00537a;
+            border-radius: 16px;
+            padding: 24px;
+            transition: all 0.3s ease;
+        }
 
-.profile {
-    width: 260px;
-    height: 260px;
-    min-width: 260px;
-    border-radius: 50%;
-    border: 4px solid #f59e0b;
-    background: #142b42;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #f59e0b;
-    font-size: 55px;
-    font-weight: bold;
-}
-
-/* SECTIONS */
-
-section {
-    padding: 65px 0;
-    border-top: 1px solid #243b53;
-}
-
-.section-title {
-    font-size: 30px;
-    margin-bottom: 25px;
-}
-
-.description {
-    color: #94a3b8;
-    max-width: 850px;
-}
-
-/* SKILLS */
-
-.skills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-}
-
-.skill {
-    background: #142b42;
-    border: 1px solid #29435e;
-    color: #fbbf24;
-    padding: 9px 17px;
-    border-radius: 5px;
-}
-
-/* CARDS */
-
-.grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
-}
-
-.card {
-    background: #11243a;
-    border: 1px solid #29435e;
-    border-radius: 9px;
-    padding: 25px;
-}
-
-.card h3 {
-    color: #f59e0b;
-    margin-bottom: 10px;
-}
-
-.card p {
-    color: #94a3b8;
-}
-
-/* FOOTER */
-
-footer {
-    padding: 30px;
-    text-align: center;
-    color: #94a3b8;
-    border-top: 1px solid #243b53;
-}
-
-footer a {
-    color: #f59e0b;
-}
-
-/* MOBILE */
-
-@media(max-width: 750px) {
-    nav {
-        flex-direction: column;
-        gap: 15px;
-    }
-
-    nav a {
-        margin: 0 7px;
-    }
-
-    .hero {
-        flex-direction: column-reverse;
-        text-align: center;
-        min-height: auto;
-    }
-
-    .profile {
-        width: 180px;
-        height: 180px;
-        min-width: 180px;
-    }
-
-    .grid {
-        grid-template-columns: 1fr;
-    }
-}
-</style>
+        .skill-card:hover {
+            border-color: #f5a201;
+            transform: translateY(-4px);
+        }
+    </style>
 </head>
 
-<body>
+<body class="overflow-x-hidden">
 
-<div class="container">
+<!-- NAVIGATION -->
 
-<nav>
-    <div class="logo">Pallavi Gowdar Nagaraj</div>
-    <div>
-        <a href="#about">about</a>
-        <a href="#skills">Skills</a>
-        <a href="#experience">Experience</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
+<nav id="main-nav"
+    class="fixed w-full z-50 bg-brandDark/90 backdrop-blur-md border-b border-white/10 transition-all duration-500 overflow-hidden h-[64px]">
+
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center h-[64px]">
+
+        <a href="#home"
+            class="text-xl font-extrabold tracking-tight text-brandGold uppercase z-50">
+            Pallavi.
+        </a>
+
+        <div class="hidden md:flex space-x-8 text-xs font-bold uppercase tracking-widest">
+            <a href="#home" class="nav-link hover:text-brandGold">Home</a>
+            <a href="#about" class="nav-link hover:text-brandGold">About</a>
+            <a href="#experience" class="nav-link hover:text-brandGold">Experience</a>
+            <a href="#education" class="nav-link hover:text-brandGold">Education</a>
+            <a href="#projects" class="nav-link hover:text-brandGold">Projects</a>
+            <a href="#contact" class="nav-link hover:text-brandGold">Contact</a>
+        </div>
+
+        <button id="menu-toggle"
+            class="md:hidden flex flex-col justify-center items-center w-7 h-7 space-y-2 z-50"
+            aria-label="Toggle navigation"
+            aria-expanded="false">
+
+            <span id="line1" class="w-6 h-[1px] bg-white transition-all"></span>
+            <span id="line2" class="w-6 h-[1px] bg-white transition-all"></span>
+        </button>
+
+    </div>
+
+    <!-- MOBILE NAVIGATION -->
+
+    <div id="mobile-links"
+        class="flex flex-col px-10 pt-10 pb-20 space-y-8 text-sm font-bold uppercase tracking-widest opacity-0 pointer-events-none md:hidden">
+
+        <a href="#home" class="mobile-nav-link text-white border-b border-white/10 pb-4">Home</a>
+        <a href="#about" class="mobile-nav-link text-white border-b border-white/10 pb-4">About</a>
+        <a href="#experience" class="mobile-nav-link text-white border-b border-white/10 pb-4">Experience</a>
+        <a href="#education" class="mobile-nav-link text-white border-b border-white/10 pb-4">Education</a>
+        <a href="#projects" class="mobile-nav-link text-white border-b border-white/10 pb-4">Projects</a>
+        <a href="#contact" class="mobile-nav-link text-white border-b border-white/10 pb-4">Contact</a>
+
     </div>
 </nav>
 
-<header class="hero">
 
-    <div class="hero-content">
-        <div class="tag">Hello, welcome to my portfolio</div>
+<!-- HOME / HERO -->
 
-        <h1>Hi, I'm <span>Pallavi</span>.</h1>
+<section id="home"
+    class="relative min-h-screen flex items-center pt-24 px-6 bg-brandDark">
 
-        <h2>Data Engineer | Analytics | AI/ML</h2>
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-16 items-center w-full">
 
-        <p>
-            Building scalable data solutions and turning complex challenges into meaningful insights.
-        </p>
+        <div data-aos="fade-up">
 
-        <a href="#projects" class="btn">Explore My Projects →</a>
-    </div>
+            <h2 class="text-brandGold mono text-sm font-bold mb-4 tracking-widest uppercase">
+                // Data & AI Professional
+            </h2>
 
-    <div class="profile">PG</div>
+            <h1 class="text-4xl md:text-6xl font-extrabold leading-tight mb-4">
+                Hi, I'm <span class="text-brandGold">Pallavi.</span>
+            </h1>
 
-</header>
+            <h2 class="text-brandGold text-2xl md:text-3xl font-extrabold leading-tight mb-6">
+                Data Engineering | Analytics | AI/ML
+            </h2>
 
-<section id="">
-    <h2 class="section-title">About Me</h2>
-    <p class="description">
-        My journey spans data engineering, analytics, and AI, with hands-on experience at Databricks solving Apache Spark and data platform challenges. I enjoy turning complex technical problems into practical solutions and bringing data to life through engineering and analytical thinking. I hold master's degrees in Business Analytics and Big Data & Analytics.
-    </p>
-</section>
+            <p class="text-slate-400 text-lg leading-relaxed mb-8 max-w-xl">
+                Building scalable data solutions, solving complex technical challenges,
+                and transforming data into meaningful insights.
+            </p>
 
-<section id="skills">
-    <h2 class="section-title">Technical Skills</h2>
-    <div class="skills">
-        <span class="skill">Python</span>
-        <span class="skill">SQL</span>
-        <span class="skill">PySpark</span>
-        <span class="skill">Apache Spark</span>
-        <span class="skill">Databricks</span>
-        <span class="skill">Delta Lake</span>
-        <span class="skill">AWS</span>
-        <span class="skill">Azure</span>
-        <span class="skill">Airflow</span>
-        <span class="skill">dbt</span>
-        <span class="skill">Power BI</span>
-        <span class="skill">Tableau</span>
-        <span class="skill">Machine Learning</span>
-        <span class="skill">Generative AI</span>
-    </div>
-</section>
+            <div class="flex flex-wrap gap-4 mb-10">
 
-<section id="experience">
-    <h2 class="section-title">Experience</h2>
-    <div class="grid">
-        <div class="card">
-            <h3>Technical Solutions Engineer</h3>
-            <p>Databricks | Bengaluru, India</p>
-            <p>Apache Spark, Spark SQL, Delta Lake and cloud data platform solutions.</p>
+                <a href="#projects"
+                    class="px-7 py-3 bg-brandGold text-brandDark font-bold rounded-lg hover:bg-brandYellow transition">
+                    Explore Projects
+                    <i class="fa-solid fa-arrow-right ml-2"></i>
+                </a>
+
+                <a href="resume.pdf" target="_blank"
+                    class="px-7 py-3 border border-brandGold text-brandGold font-bold rounded-lg hover:bg-brandGold hover:text-brandDark transition">
+                    View Resume
+                    <i class="fa-solid fa-file-pdf ml-2"></i>
+                </a>
+
+            </div>
+
+            <div class="flex flex-wrap items-center gap-6 border-t border-brandBlue/30 pt-8">
+
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-location-dot text-brandGold"></i>
+                    <span class="text-xs font-bold uppercase tracking-wider text-white">
+                        San Jose, California
+                    </span>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-graduation-cap text-brandGold"></i>
+                    <span class="text-xs font-bold uppercase tracking-wider text-white">
+                        MS Business Analytics
+                    </span>
+                </div>
+
+            </div>
         </div>
-        <div class="card">
-            <h3>Data Analyst</h3>
-            <p>Community Dreams Foundation | Volunteer</p>
-            <p>Power BI dashboards, data validation and reporting.</p>
+
+
+        <!-- PROFILE IMAGE -->
+
+        <div class="relative flex justify-center items-center" data-aos="zoom-in">
+
+            <div class="w-64 h-64 md:w-80 md:h-80 rounded-full border-2 border-dashed border-brandBlue/50 flex items-center justify-center">
+
+                <div class="w-48 h-48 md:w-60 md:h-60 bg-brandNavy border border-brandGold rounded-full overflow-hidden shadow-2xl shadow-brandBlue/30">
+
+                    <img
+                        src="https://github.com/Pal1795.png"
+                        alt="Pallavi Gowdar Nagaraj"
+                        class="w-full h-full object-cover">
+
+                </div>
+
+            </div>
+
         </div>
+
     </div>
+
+    <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-50">
+
+        <span class="mono text-[10px] uppercase tracking-widest">Explore</span>
+        <i class="fa-solid fa-chevron-down animate-bounce-slow text-brandGold"></i>
+
+    </div>
+
 </section>
 
-<section id="projects">
-    <h2 class="section-title">Featured Projects</h2>
-    <div class="grid">
-        <div class="card">
-            <h3>Adaptive Chess AI</h3>
-            <p>AI-powered chess agent using Gemini and Vertex AI.</p>
+
+<!-- ABOUT -->
+
+<section id="about" class="py-24 bg-brandNavy/30 px-6">
+
+    <div class="max-w-6xl mx-auto">
+
+        <div data-aos="fade-right" class="mb-10">
+
+            <h2 class="text-brandGold mono text-sm font-bold mb-2 tracking-widest uppercase">
+                01. Introduction
+            </h2>
+
+            <h3 class="text-4xl font-extrabold tracking-tight text-white">
+                About Me.
+            </h3>
+
         </div>
-        <div class="card">
-            <h3>Loan Default Prediction</h3>
-            <p>Machine learning models for loan default prediction.</p>
+
+        <div class="max-w-4xl" data-aos="fade-up">
+
+            <p class="text-slate-300 text-lg leading-relaxed mb-6">
+                I hold master's degrees in Business Analytics and Big Data & Analytics,
+                with professional experience at Databricks as a Technical Solutions Engineer.
+                My work spans Apache Spark, data engineering, analytics, and AI/ML.
+            </p>
+
+            <p class="text-slate-400 text-base leading-relaxed">
+                I enjoy solving complex technical problems, working with large-scale data
+                platforms, and building practical solutions that help organizations
+                make better decisions. I am passionate about combining engineering
+                and analytical thinking to create meaningful impact.
+            </p>
+
         </div>
+
     </div>
+
 </section>
 
-<section id="education">
-    <h2 class="section-title">Education</h2>
-    <div class="card">
-        <h3>MS Business Analytics</h3>
-        <p>California State University, East Bay | 2025</p>
+
+<!-- TECHNICAL SKILLS -->
+
+<section id="skills" class="py-24 bg-brandDark px-6">
+
+    <div class="max-w-7xl mx-auto">
+
+        <div class="mb-12" data-aos="fade-right">
+
+            <h2 class="text-brandGold mono text-sm font-bold mb-2 tracking-widest uppercase">
+                02. Expertise
+            </h2>
+
+            <h3 class="text-4xl font-extrabold tracking-tight text-white">
+                Technical Skills.
+            </h3>
+
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+
+            <div class="skill-card" data-aos="fade-up">
+                <i class="fa-solid fa-code text-brandGold text-2xl mb-4"></i>
+                <h4 class="font-bold text-brandYellow uppercase mb-3">Programming</h4>
+                <p class="text-sm text-slate-300 leading-relaxed">
+                    Python, SQL, PySpark, Pandas, NumPy
+                </p>
+            </div>
+
+            <div class="skill-card" data-aos="fade-up">
+                <i class="fa-solid fa-database text-brandGold text-2xl mb-4"></i>
+                <h4 class="font-bold text-brandYellow uppercase mb-3">Data Engineering</h4>
+                <p class="text-sm text-slate-300 leading-relaxed">
+                    Apache Spark, Databricks, Delta Lake, dbt, Airflow, ETL/ELT
+                </p>
+            </div>
+
+            <div class="skill-card" data-aos="fade-up">
+                <i class="fa-solid fa-cloud text-brandGold text-2xl mb-4"></i>
+                <h4 class="font-bold text-brandYellow uppercase mb-3">Cloud Platforms</h4>
+                <p class="text-sm text-slate-300 leading-relaxed">
+                    AWS, Azure, BigQuery, Amazon S3, Redshift
+                </p>
+            </div>
+
+            <div class="skill-card" data-aos="fade-up">
+                <i class="fa-solid fa-chart-pie text-brandGold text-2xl mb-4"></i>
+                <h4 class="font-bold text-brandYellow uppercase mb-3">Business Intelligence</h4>
+                <p class="text-sm text-slate-300 leading-relaxed">
+                    Power BI, Tableau, Looker, Data Visualization, Reporting
+                </p>
+            </div>
+
+            <div class="skill-card" data-aos="fade-up">
+                <i class="fa-solid fa-brain text-brandGold text-2xl mb-4"></i>
+                <h4 class="font-bold text-brandYellow uppercase mb-3">AI & Machine Learning</h4>
+                <p class="text-sm text-slate-300 leading-relaxed">
+                    Scikit-learn, Machine Learning, Generative AI, Gemini, MLflow
+                </p>
+            </div>
+
+            <div class="skill-card" data-aos="fade-up">
+                <i class="fa-solid fa-gears text-brandGold text-2xl mb-4"></i>
+                <h4 class="font-bold text-brandYellow uppercase mb-3">Data Architecture</h4>
+                <p class="text-sm text-slate-300 leading-relaxed">
+                    Data Warehousing, Dimensional Modeling, Data Pipelines,
+                    Performance Optimization
+                </p>
+            </div>
+
+        </div>
+
     </div>
-    <br>
-    <div class="card">
-        <h3>Master's in Big Data and Analytics</h3>
-        <p>Manipal University</p>
-    </div>
+
 </section>
 
-<section id="contact">
-    <h2 class="section-title">Let's Connect</h2>
-    <p class="description">
-        Interested in opportunities across Data Engineering,
-        Analytics and AI.
-    </p>
-    <a href="https://github.com/Pal1795" class="btn">
-        GitHub Profile →
-    </a>
+
+<!-- EXPERIENCE -->
+
+<section id="experience" class="py-24 bg-brandNavy/30 px-6">
+
+    <div class="max-w-7xl mx-auto">
+
+        <div class="mb-12" data-aos="fade-right">
+
+            <h2 class="text-brandGold mono text-sm font-bold mb-2 tracking-widest uppercase">
+                03. Professional Journey
+            </h2>
+
+            <h3 class="text-4xl font-extrabold tracking-tight text-white">
+                Work Experience.
+            </h3>
+
+        </div>
+
+        <div class="max-w-4xl border-l-2 border-brandBlue/50 pl-8 ml-3 space-y-14">
+
+            <!-- DATABRICKS -->
+
+            <div class="relative" data-aos="fade-up">
+
+                <div class="timeline-dot"></div>
+
+                <h4 class="text-xl md:text-2xl font-bold text-brandYellow mb-2">
+                    Technical Solutions Engineer
+                </h4>
+
+                <div class="flex flex-wrap justify-between gap-2 mb-5">
+
+                    <span class="text-sm font-bold text-white uppercase tracking-wider">
+                        Databricks | Bengaluru, India
+                    </span>
+
+                    <time class="mono text-xs text-brandGold bg-brandDark px-3 py-1 rounded border border-brandBlue/30">
+                        2021 – 2023
+                    </time>
+
+                </div>
+
+                <ul class="text-sm text-slate-400 space-y-3 list-disc ml-4">
+
+                    <li>
+                        Helped customers troubleshoot Apache Spark performance
+                        bottlenecks using Spark UI, DAGs, event logs, and runtime diagnostics.
+                    </li>
+
+                    <li>
+                        Supported production issues involving Spark SQL, Delta Lake,
+                        and large-scale data processing.
+                    </li>
+
+                    <li>
+                        Advised customers on cloud data architectures, Spark optimization,
+                        and scalable data pipeline solutions.
+                    </li>
+
+                    <li>
+                        Worked with AWS and Azure data platforms and supported
+                        customer technical implementations and proof of concepts.
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <!-- COMMUNITY DREAMS FOUNDATION -->
+
+            <div class="relative" data-aos="fade-up">
+
+                <div class="timeline-dot"></div>
+
+                <h4 class="text-xl md:text-2xl font-bold text-brandYellow mb-2">
+                    Data Analyst
+                </h4>
+
+                <div class="flex flex-wrap justify-between gap-2 mb-5">
+
+                    <span class="text-sm font-bold text-white uppercase tracking-wider">
+                        Community Dreams Foundation | Volunteer
+                    </span>
+
+                    <time class="mono text-xs text-brandGold bg-brandDark px-3 py-1 rounded border border-brandBlue/30">
+                        Dec 2025 – May 2026
+                    </time>
+
+                </div>
+
+                <ul class="text-sm text-slate-400 space-y-3 list-disc ml-4">
+
+                    <li>
+                        Developed Power BI dashboards and internal reports
+                        to support data-driven decision-making.
+                    </li>
+
+                    <li>
+                        Performed data validation and supported reporting
+                        workflows to improve data accuracy and accessibility.
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
 </section>
 
-</div>
 
-<footer>
-    Designed & Built by Pallavi | 2026
+<!-- EDUCATION -->
+
+<section id="education" class="py-24 bg-brandDark px-6">
+
+    <div class="max-w-7xl mx-auto">
+
+        <div class="mb-12" data-aos="fade-right">
+
+            <h2 class="text-brandGold mono text-sm font-bold mb-2 tracking-widest uppercase">
+                04. Academic Background
+            </h2>
+
+            <h3 class="text-4xl font-extrabold tracking-tight text-white">
+                Education.
+            </h3>
+
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+
+            <div class="glass-card rounded-2xl p-8" data-aos="fade-up">
+
+                <i class="fa-solid fa-graduation-cap text-brandGold text-3xl mb-6"></i>
+
+                <h4 class="text-xl font-bold text-brandYellow mb-3">
+                    MS Business Analytics
+                </h4>
+
+                <p class="text-white font-semibold">
+                    California State University, East Bay
+                </p>
+
+                <p class="text-slate-400 text-sm mt-2">
+                    Graduated May 2025
+                </p>
+
+            </div>
+
+            <div class="glass-card rounded-2xl p-8" data-aos="fade-up">
+
+                <i class="fa-solid fa-graduation-cap text-brandGold text-3xl mb-6"></i>
+
+                <h4 class="text-xl font-bold text-brandYellow mb-3">
+                    Master's in Big Data and Analytics
+                </h4>
+
+                <p class="text-white font-semibold">
+                    Manipal University
+                </p>
+
+                <p class="text-slate-400 text-sm mt-2">
+                    Postgraduate Degree
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PROJECTS -->
+
+<section id="projects" class="py-24 bg-brandNavy/30 overflow-hidden">
+
+    <div class="max-w-7xl mx-auto px-6 mb-12">
+
+        <div class="flex flex-col md:flex-row md:justify-between md:items-end gap-6">
+
+            <div data-aos="fade-right">
+
+                <h2 class="text-brandGold mono text-sm font-bold mb-2 tracking-widest uppercase">
+                    05. Portfolio
+                </h2>
+
+                <h3 class="text-4xl md:text-5xl font-extrabold tracking-tight text-white">
+                    Featured Projects.
+                </h3>
+
+                <p class="text-slate-400 mt-4">
+                    A selection of my work across analytics, data science and AI.
+                </p>
+
+            </div>
+
+            <div class="flex gap-4">
+
+                <button onclick="scrollGallery(-420)"
+                    aria-label="Previous projects"
+                    class="p-4 border border-brandBlue rounded-full hover:bg-brandBlue transition-all group">
+
+                    <i class="fa-solid fa-chevron-left text-brandGold"></i>
+
+                </button>
+
+                <button onclick="scrollGallery(420)"
+                    aria-label="Next projects"
+                    class="p-4 border border-brandBlue rounded-full hover:bg-brandBlue transition-all group">
+
+                    <i class="fa-solid fa-chevron-right text-brandGold"></i>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div id="projectGallery"
+        class="w-full overflow-x-auto snap-x scroll-smooth"
+        style="scrollbar-width:none;">
+
+        <div class="flex gap-6 pb-12 w-max px-6 md:px-12"
+            id="projectContainer">
+
+
+            <!-- ADAPTIVE CHESS AI -->
+
+            <div class="flex-none w-[85vw] md:w-[400px] snap-start">
+
+                <div class="glass-card rounded-2xl p-8 h-[440px] flex flex-col justify-between shadow-2xl"
+                    data-aos="fade-up">
+
+                    <div>
+
+                        <span class="text-brandGold mono text-xs font-bold tracking-widest uppercase mb-4 block">
+                            Artificial Intelligence
+                        </span>
+
+                        <h4 class="text-2xl font-bold mb-4 text-white">
+                            Adaptive Chess AI
+                        </h4>
+
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                            Developed an adaptive chess AI agent using Google
+                            Vertex AI and Gemini 2.0 Flash. The project combines
+                            personalized gameplay with natural-language move
+                            explanations.
+                        </p>
+
+                        <div class="flex flex-wrap gap-2">
+
+                            <span class="text-xs text-slate-300 border border-white/10 px-3 py-1 rounded-full">Python</span>
+                            <span class="text-xs text-slate-300 border border-white/10 px-3 py-1 rounded-full">Gemini</span>
+                            <span class="text-xs text-slate-300 border border-white/10 px-3 py-1 rounded-full">Vertex AI</span>
+
+                        </div>
+
+                    </div>
+
+                    <a href="https://github.com/Pal1795"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="text-brandGold font-bold text-sm underline underline-offset-8">
+                        Explore GitHub →
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- LOAN DEFAULT PREDICTION -->
+
+            <div class="flex-none w-[85vw] md:w-[400px] snap-start">
+
+                <div class="glass-card rounded-2xl p-8 h-[440px] flex flex-col justify-between shadow-2xl"
+                    data-aos="fade-up">
+
+                    <div>
+
+                        <span class="text-brandGold mono text-xs font-bold tracking-widest uppercase mb-4 block">
+                            Predictive Analytics
+                        </span>
+
+                        <h4 class="text-2xl font-bold mb-4 text-white">
+                            Loan Default Prediction
+                        </h4>
+
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                            Built machine learning models to predict loan defaults
+                            using a dataset of approximately 900K records.
+                            Evaluated Logistic Regression, Decision Trees,
+                            Random Forest and Neural Networks.
+                        </p>
+
+                        <div class="flex flex-wrap gap-2">
+
+                            <span class="text-xs text-slate-300 border border-white/10 px-3 py-1 rounded-full">Python</span>
+                            <span class="text-xs text-slate-300 border border-white/10 px-3 py-1 rounded-full">Scikit-learn</span>
+                            <span class="text-xs text-slate-300 border border-white/10 px-3 py-1 rounded-full">Machine Learning</span>
+
+                        </div>
+
+                    </div>
+
+                    <a href="https://github.com/Pal1795"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="text-brandGold font-bold text-sm underline underline-offset-8">
+                        Explore GitHub →
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- ADD MORE PROJECTS HERE -->
+
+            <div class="flex-none w-[85vw] md:w-[400px] snap-start">
+
+                <div class="glass-card rounded-2xl p-8 h-[440px] flex flex-col justify-between shadow-2xl"
+                    data-aos="fade-up">
+
+                    <div>
+
+                        <span class="text-brandGold mono text-xs font-bold tracking-widest uppercase mb-4 block">
+                            Data Engineering
+                        </span>
+
+                        <h4 class="text-2xl font-bold mb-4 text-white">
+                            Data Engineering Projects
+                        </h4>
+
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                            Explore my work and technical projects involving
+                            Python, SQL, PySpark, Apache Spark, data pipelines,
+                            and cloud data platforms.
+                        </p>
+
+                        <div class="flex flex-wrap gap-2">
+
+                            <span class="text-xs text-slate-300 border border-white/10 px-3 py-1 rounded-full">PySpark</span>
+                            <span class="text-xs text-slate-300 border border-white/10 px-3 py-1 rounded-full">SQL</span>
+                            <span class="text-xs text-slate-300 border border-white/10 px-3 py-1 rounded-full">Databricks</span>
+
+                        </div>
+
+                    </div>
+
+                    <a href="https://github.com/Pal1795"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="text-brandGold font-bold text-sm underline underline-offset-8">
+                        Explore GitHub →
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CONTACT -->
+
+<section id="contact" class="min-h-[80vh] flex items-center py-32 bg-brandDark px-6 relative overflow-hidden">
+
+    <div class="max-w-4xl mx-auto text-center w-full">
+
+        <div class="mb-12" data-aos="fade-up">
+
+            <h2 class="text-brandGold mono text-sm font-bold mb-2 tracking-widest uppercase">
+                06. Contact
+            </h2>
+
+            <h3 class="text-4xl md:text-5xl font-extrabold tracking-tight text-white mb-6">
+                Let's Connect.
+            </h3>
+
+            <p class="text-slate-400 text-lg max-w-2xl mx-auto leading-relaxed">
+                Interested in opportunities across Data Engineering,
+                Data Analytics and AI/ML. Feel free to connect!
+            </p>
+
+        </div>
+
+
+        <div class="flex flex-col md:flex-row justify-center items-center gap-6">
+
+            <!-- LINKEDIN -->
+
+            <a href="YOUR_LINKEDIN_URL"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="group relative flex items-center gap-4 px-10 py-5 bg-brandNavy border border-brandBlue rounded-2xl hover:border-brandGold transition-all duration-300 min-w-[240px] w-full md:w-auto">
+
+                <div class="text-3xl text-brandGold group-hover:scale-110 transition-transform">
+                    <i class="fa-brands fa-linkedin"></i>
+                </div>
+
+                <div class="text-left">
+                    <p class="text-lg font-bold text-white uppercase">
+                        LinkedIn
+                    </p>
+                    <p class="text-xs text-slate-400">
+                        Let's connect professionally
+                    </p>
+                </div>
+
+                <i class="fa-solid fa-arrow-up-right-from-square absolute top-4 right-4 text-xs text-brandGold"></i>
+
+            </a>
+
+
+            <!-- GITHUB -->
+
+            <a href="https://github.com/Pal1795"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="group relative flex items-center gap-4 px-10 py-5 bg-brandNavy border border-brandBlue rounded-2xl hover:border-brandGold transition-all duration-300 min-w-[240px] w-full md:w-auto">
+
+                <div class="text-3xl text-brandGold group-hover:scale-110 transition-transform">
+                    <i class="fa-brands fa-github"></i>
+                </div>
+
+                <div class="text-left">
+                    <p class="text-lg font-bold text-white uppercase">
+                        GitHub
+                    </p>
+                    <p class="text-xs text-slate-400">
+                        Explore my projects
+                    </p>
+                </div>
+
+                <i class="fa-solid fa-arrow-up-right-from-square absolute top-4 right-4 text-xs text-brandGold"></i>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer class="bg-brandDark border-t border-brandBlue/30 py-10 px-6">
+
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+
+        <div class="text-slate-500 text-xs mono uppercase tracking-widest">
+            © 2026 Pallavi Gowdar Nagaraj
+        </div>
+
+        <div class="text-slate-500 text-xs">
+            Designed & Built with passion.
+        </div>
+
+    </div>
+
 </footer>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+    // Initialize animations
+
+    AOS.init({
+        once: true,
+        duration: 800,
+        offset: 100
+    });
+
+
+    // MOBILE NAVIGATION
+
+    const nav = document.getElementById('main-nav');
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileLinksContainer = document.getElementById('mobile-links');
+    const line1 = document.getElementById('line1');
+    const line2 = document.getElementById('line2');
+    const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+    let isMenuOpen = false;
+
+    function toggleMenu() {
+
+        isMenuOpen = !isMenuOpen;
+
+        menuToggle.setAttribute('aria-expanded', isMenuOpen);
+
+        if (isMenuOpen) {
+
+            nav.style.height = '100vh';
+            nav.classList.add('menu-open');
+
+            mobileLinksContainer.classList.remove(
+                'opacity-0',
+                'pointer-events-none'
+            );
+
+            mobileLinksContainer.classList.add('opacity-100');
+
+            line1.style.transform = 'translateY(4.5px) rotate(45deg)';
+            line2.style.transform = 'translateY(-4.5px) rotate(-45deg)';
+
+            document.body.style.overflow = 'hidden';
+
+        } else {
+
+            nav.style.height = '64px';
+            nav.classList.remove('menu-open');
+
+            mobileLinksContainer.classList.add(
+                'opacity-0',
+                'pointer-events-none'
+            );
+
+            mobileLinksContainer.classList.remove('opacity-100');
+
+            line1.style.transform = 'none';
+            line2.style.transform = 'none';
+
+            document.body.style.overflow = '';
+
+        }
+
+    }
+
+    menuToggle.addEventListener('click', toggleMenu);
+
+    mobileLinks.forEach(link => {
+
+        link.addEventListener('click', () => {
+
+            if (isMenuOpen) {
+                toggleMenu();
+            }
+
+        });
+
+    });
+
+
+    // PROJECT GALLERY NAVIGATION
+
+    function scrollGallery(amount) {
+
+        const container = document.getElementById('projectGallery');
+
+        container.scrollBy({
+            left: amount,
+            behavior: 'smooth'
+        });
+
+    }
+
+
+    // ACTIVE NAVIGATION LINK
+
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    window.addEventListener('scroll', () => {
+
+        let current = '';
+
+        sections.forEach(section => {
+
+            if (window.scrollY >= section.offsetTop - 180) {
+                current = section.getAttribute('id');
+            }
+
+        });
+
+        navLinks.forEach(link => {
+
+            link.classList.remove('text-brandGold');
+            link.classList.add('text-white');
+
+            if (link.getAttribute('href') === '#' + current) {
+
+                link.classList.remove('text-white');
+                link.classList.add('text-brandGold');
+
+            }
+
+        });
+
+    });
+
+</script>
 
 </body>
 </html>
